@@ -27,7 +27,7 @@
 
         <meta
             name="description"
-            content="{{ if .IsNode }}
+            content="{{ if not .IsPage }}
                 {{ with .Site.Params.description }}{{ . }}{{ end }}
             {{ else }}
                 {{ with .Description }}{{ . }}{{ end }}
@@ -46,7 +46,7 @@
         />
         <meta
             name="twitter:description"
-            content="{{ if .IsNode }}
+            content="{{ if not .IsPage }}
                 {{ with .Site.Params.description }}{{ . }}{{ end }}
             {{ else }}
                 {{ with .Description }}{{ . }}{{ end }}
@@ -61,7 +61,7 @@
         />
         <meta
             property="og:description"
-            content="{{ if .IsNode }}
+            content="{{ if not .IsPage }}
                 {{ with .Site.Params.description }}{{ . }}{{ end }}
             {{ else }}
                 {{ with .Description }}{{ . }}{{ end }}

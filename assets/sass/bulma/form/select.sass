@@ -1,3 +1,5 @@
+@use "sass:list"
+
 $select-colors: $form-colors !default
 
 .select
@@ -43,7 +45,7 @@ $select-colors: $form-colors !default
       border-color: $input-hover-color
   // Colors
   @each $name, $pair in $select-colors
-    $color: nth($pair, 1)
+    $color: list.nth($pair, 1)
     &.is-#{$name}
       &:not(:hover)::after
         border-color: $color

@@ -1,5 +1,5 @@
 {{ $orgsList := slice }}
-{{ range $org := $.Site.Data.contributors.organizations }}
+{{ range $org := hugo.Data.contributors.organizations }}
   {{ $totalCommits := 0 }}
   {{ range $k, $v := $org.contributions }}
     {{ $totalCommits = add $totalCommits $v.commits }}
@@ -7,7 +7,7 @@
   {{ $orgsList = $orgsList | append (dict "org" $org "totalCommits" $totalCommits) }}
 {{ end }}
 {{ $sortedOrgs := sort $orgsList "totalCommits" "desc" }}
-{{ $matches := $.Site.Data.commercial_support.contributor_matches.matches | default dict }}
+{{ $matches := hugo.Data.commercial_support.contributor_matches.matches | default dict }}
 {{ $reverseMatches := dict }}
 {{ range $commName, $match := $matches }}
   {{ if $match.is_contributor }}

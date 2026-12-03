@@ -1,3 +1,5 @@
+@use "sass:list"
+
 $file-border-color: $border !default
 $file-radius: $radius !default
 
@@ -21,8 +23,8 @@ $file-colors: $form-colors !default
   position: relative
   // Colors
   @each $name, $pair in $file-colors
-    $color: nth($pair, 1)
-    $color-invert: nth($pair, 2)
+    $color: list.nth($pair, 1)
+    $color-invert: list.nth($pair, 2)
     &.is-#{$name}
       .file-cta
         background-color: $color

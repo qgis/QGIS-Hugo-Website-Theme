@@ -1,3 +1,5 @@
+@use "sass:list"
+
 .news-text
   padding-right: 3em
   font-size: 14px
@@ -89,14 +91,20 @@
     position: absolute
     top: 0
     left: 0
-    margin-left:  if($i % 2 == 0, -210px, -110px)
-    margin-top: if($i % 2 == 0, 0, 4rem)
-    width:  if($i % 2 == 0, 170px, 70px)
-    height:  if($i % 2 == 0, 100%, 40%)
+    @if $i % 2 == 0
+      margin-left: -210px
+      margin-top: 0
+      width: 170px
+      height: 100%
+    @else
+      margin-left: -110px
+      margin-top: 4rem
+      width: 70px
+      height: 40%
     content: ""
     background: repeat-y fixed
     background-image: url("img/blue_green_bg.svg")
-    background-color: nth($primary3 $primary2 $primary5 $primary1, $i)
+    background-color: list.nth($primary3 $primary2 $primary5 $primary1, $i)
 
     +until-fullhd
       display: none
@@ -124,13 +132,17 @@
       position: absolute
       width: 330px
       margin-left: -240px
-      top:  if($i % 2 == 0, 30%, 0)
-      height: if($i % 2 == 0, 40%, 100%)
+      @if $i % 2 == 0
+        top: 30%
+        height: 40%
+      @else
+        top: 0
+        height: 100%
       content: ""
       z-index: 1
       background: repeat fixed
       background-image: url("img/blue_green_bg.svg")
-      background-color: nth($primary3 $primary2 $primary5 $primary1, $i)
+      background-color: list.nth($primary3 $primary2 $primary5 $primary1, $i)
 
       +until-fullhd
         margin-left: 0

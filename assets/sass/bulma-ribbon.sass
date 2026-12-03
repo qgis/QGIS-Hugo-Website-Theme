@@ -1,3 +1,5 @@
+@use "sass:list"
+
 $ribbon-color: $grey-darker !default
 $ribbon-background-color: $white !default
 $ribbon-border: .1rem solid $grey-lighter !default
@@ -44,8 +46,8 @@ $ribbon-border: .1rem solid $grey-lighter !default
   font-weight: 400
   z-index: 2
   @each $name, $pair in $colors
-    $color: nth($pair, 1)
-    $color-invert: nth($pair, 2)
+    $color: list.nth($pair, 1)
+    $color-invert: list.nth($pair, 2)
     &.is-#{$name}:not(.is-outlined)
       background-color: $color
       border-color: transparent

@@ -1,3 +1,5 @@
+@use "sass:map"
+
 @import "derived-variables"
 
 =clearfix
@@ -154,10 +156,10 @@
       @content
 
 =breakpoint($name)
-  $breakpoint: map-get($breakpoints, $name)
+  $breakpoint: map.get($breakpoints, $name)
   @if $breakpoint
-    $from: map-get($breakpoint, "from")
-    $until: map-get($breakpoint, "until")
+    $from: map.get($breakpoint, "from")
+    $until: map.get($breakpoint, "until")
     @if $from and $until
       +between($from, $until)
         @content
@@ -177,16 +179,22 @@
     @content
 
 =ltr-property($property, $spacing, $right: true)
-  $normal: if($right, "right", "left")
-  $opposite: if($right, "left", "right")
+  $normal: "left"
+  $opposite: "right"
+  @if $right
+    $normal: "right"
+    $opposite: "left"
   @if $rtl
     #{$property}-#{$opposite}: $spacing
   @else
     #{$property}-#{$normal}: $spacing
 
 =ltr-position($spacing, $right: true)
-  $normal: if($right, "right", "left")
-  $opposite: if($right, "left", "right")
+  $normal: "left"
+  $opposite: "right"
+  @if $right
+    $normal: "right"
+    $opposite: "left"
   @if $rtl
     #{$opposite}: $spacing
   @else
