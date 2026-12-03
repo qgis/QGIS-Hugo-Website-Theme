@@ -1,3 +1,5 @@
+@use "sass:string"
+
 // Contributors Map Styling
 
 .contributors-map-container
@@ -256,7 +258,7 @@
 @media (min-width: 769px)
   .contributor-tooltip.supporting-contributor-popup
     max-width: 860px
-    width: #{unquote("min(90vw, 860px)")}
+    width: #{string.unquote("min(90vw, 860px)")}
 
     .supporting-popup-description
       max-height: 300px

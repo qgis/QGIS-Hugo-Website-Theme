@@ -1,5 +1,5 @@
 <div id="download-section" style="display: none">
-    {{ with index .Site.Data.conf }}
+    {{ with index hugo.Data.conf }}
         <h1>{{ i18n "downloadQGISForYourPlatform" }}</h1>
         <p>
             {{ printf (i18n "currentVersion") .release .codename .releasedate }}

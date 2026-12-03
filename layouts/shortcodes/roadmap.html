@@ -1,6 +1,6 @@
 <div class="container">
     <div class="roadmap  mb-4">
-        {{ with index .Site.Data.conf }}
+        {{ with index hugo.Data.conf }}
             <div class="right-ribbon"><span class="stable">{{ i18n "current" }}: {{ .ltrrelease }}</span></div>
         {{ end }}
     <h3 class="title">{{ i18n "longTermRelease" }}</h3>
@@ -25,7 +25,7 @@
                     <div class="has-text-weight-normal is-flex is-flex-direction-row-reverse is-justify-content-left is-align-items-center">
                         <span>
                             {{ i18n "pointRelease" }}:
-                            {{ with index .Site.Data.conf }}
+                            {{ with index hugo.Data.conf }}
                                 <span class="rm-current">{{ .next_ltr_version }}</span>
                             {{ end }}
                         </span>
@@ -102,7 +102,7 @@
     </div>
 
     <div class="roadmap  mb-4">
-    {{ with index .Site.Data.conf }}
+    {{ with index hugo.Data.conf }}
         <div class="right-ribbon"><span class="latest">{{ i18n "current" }}: {{ .release }}</span></div>
     {{ end }}
     <h3 class="title">{{ i18n "latestRelease" }}</h3>
@@ -127,7 +127,7 @@
                     <div class="has-text-weight-normal is-flex is-flex-direction-row-reverse is-justify-content-left is-align-items-center">
                         <span>
                             {{ i18n "pointRelease" }}:
-                            {{ with index .Site.Data.conf }}
+                            {{ with index hugo.Data.conf }}
                                 <span class="rm-next">{{ .next_lr_version }}</span>
                             {{ end }}
                         </span>
@@ -203,7 +203,7 @@
     </div>
 
     <div class="roadmap  mb-6">
-        {{ with index .Site.Data.conf }}
+        {{ with index hugo.Data.conf }}
             <div class="right-ribbon"><span class="development">{{ i18n "future" }}: {{ .nextversion }}</span></div>
         {{ end }}
         <h3 class="title">{{ i18n "developmentVersion" }}</h3>
@@ -227,7 +227,7 @@
                         <div class="has-text-weight-normal is-flex is-flex-direction-row-reverse is-justify-content-left is-align-items-center">
                             <span>
                                 {{ i18n "featureFreeze" }}:
-                                {{ with index .Site.Data.conf }}
+                                {{ with index hugo.Data.conf }}
                                     <span class="rm-future">{{ .devversion }}</span>
                                 {{ end }}
                             </span>
@@ -283,7 +283,7 @@
                     <div class=" has-text-weight-normal is-flex is-flex-direction-row-reverse is-justify-content-left is-align-items-center">
                         <span>
                             {{ i18n "pointRelease" }}:
-                            {{ with index .Site.Data.conf }}
+                            {{ with index hugo.Data.conf }}
                                 <span class="rm-future">{{ .nextversion }}</span>
                             {{ end }}
                         </span>
@@ -403,7 +403,7 @@
         var timeinterval = setInterval(updateClock, 1000);
       }
       
-      {{ with index .Site.Data.conf }}
+      {{ with index hugo.Data.conf }}
         let nextFreezeDateStr = {{ .nextfreezedate }};
         let nextReleaseDateStr = {{ .nextreleasedate }};
         let nextPointReleaseDateStr = {{ .nextpointreleasedate }};

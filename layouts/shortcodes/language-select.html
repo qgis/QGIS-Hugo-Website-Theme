@@ -9,7 +9,7 @@
         <div class="control has-icons-left">
             <div class="select">
                 <select>
-                    {{ range .Site.Data.docs_languages }}
+                    {{ range hugo.Data.docs_languages }}
                     <option value="{{ .docsCode }}" {{ if eq .code $selectedLang }}selected{{ end }}>
                         {{ .displayName }}
                     </option>

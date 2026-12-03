@@ -1,4 +1,4 @@
-{{ $contributors := sort $.Site.Data.contributors.supporting "name" "asc" }}
+{{ $contributors := sort hugo.Data.contributors.supporting "name" "asc" }}
 
 <!-- Sort by start_date (oldest first) -->
 {{ $sortedContributors := slice }}

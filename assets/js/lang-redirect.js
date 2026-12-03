@@ -38,7 +38,7 @@
         } catch (e) { /* storage unavailable, continue with detection */ }
 
         // Coverage data and threshold from Hugo data/params
-        var COVERAGE = {{- with .Site.Data.tx_coverage -}}{{- . | jsonify -}}{{- else -}}{}{{- end -}};
+        var COVERAGE = {{- with hugo.Data.tx_coverage -}}{{- . | jsonify -}}{{- else -}}{}{{- end -}};
         var THRESHOLD = {{ with .Site.Params.langRedirectThreshold }}{{ . }}{{ else }}35{{ end }};
         log('threshold', THRESHOLD);
 
@@ -47,9 +47,9 @@
         // Supported language slugs: languages from data/languages.json meeting the coverage threshold.
         // Uses the same source of truth as the language switcher dropdown.
         {{- $lrThreshold := .Site.Params.langRedirectThreshold | default 35 | float -}}
-        {{- $lrCoverage := .Site.Data.tx_coverage -}}
+        {{- $lrCoverage := hugo.Data.tx_coverage -}}
         {{- $lrSlugs := slice -}}
-        {{- range .Site.Data.languages -}}
+        {{- range hugo.Data.languages -}}
             {{- $cov := index $lrCoverage .code | default 0.0 | float -}}
             {{- if ge $cov $lrThreshold -}}
                 {{- $lrSlugs = $lrSlugs | append .code -}}

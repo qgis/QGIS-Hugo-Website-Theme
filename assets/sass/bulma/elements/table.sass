@@ -1,3 +1,5 @@
+@use "sass:list"
+
 @import "../utilities/mixins"
 
 $table-color: $text-strong !default
@@ -40,8 +42,8 @@ $table-colors: $colors !default
     text-align: $table-cell-text-align
     // Colors
     @each $name, $pair in $table-colors
-      $color: nth($pair, 1)
-      $color-invert: nth($pair, 2)
+      $color: list.nth($pair, 1)
+      $color-invert: list.nth($pair, 2)
       &.is-#{$name}
         background-color: $color
         border-color: $color

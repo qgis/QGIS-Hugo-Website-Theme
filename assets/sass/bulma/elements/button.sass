@@ -1,3 +1,5 @@
+@use "sass:list"
+
 @import "../utilities/controls"
 @import "../utilities/mixins"
 
@@ -139,8 +141,8 @@ $button-responsive-sizes: ("mobile": ("small": ($size-small * 0.75), "normal": (
       color: $button-ghost-hover-color
       text-decoration: $button-ghost-hover-decoration
   @each $name, $pair in $button-colors
-    $color: nth($pair, 1)
-    $color-invert: nth($pair, 2)
+    $color: list.nth($pair, 1)
+    $color-invert: list.nth($pair, 2)
     &.is-#{$name}
       background-color: $color
       border-color: transparent
@@ -231,9 +233,9 @@ $button-responsive-sizes: ("mobile": ("small": ($size-small * 0.75), "normal": (
           box-shadow: none
           color: $color-invert
       // If light and dark colors are provided
-      @if length($pair) >= 4
-        $color-light: nth($pair, 3)
-        $color-dark: nth($pair, 4)
+      @if list.length($pair) >= 4
+        $color-light: list.nth($pair, 3)
+        $color-dark: list.nth($pair, 4)
         &.is-light
           background-color: $color-light
           color: $color-dark

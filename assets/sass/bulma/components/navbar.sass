@@ -1,3 +1,5 @@
+@use "sass:list"
+
 @import "../utilities/mixins"
 
 $navbar-background-color: $scheme-main !default
@@ -62,8 +64,8 @@ $navbar-colors: $colors !default
   position: relative
   z-index: $navbar-z
   @each $name, $pair in $navbar-colors
-    $color: nth($pair, 1)
-    $color-invert: nth($pair, 2)
+    $color: list.nth($pair, 1)
+    $color-invert: list.nth($pair, 2)
     &.is-#{$name}
       background-color: $color
       color: $color-invert
@@ -334,7 +336,6 @@ a.navbar-item,
     &.has-dropdown
       align-items: stretch
     &.has-dropdown-up
-      .navbar-link::after
       .navbar-dropdown
         border-bottom: $navbar-dropdown-border-top
         border-radius: $navbar-dropdown-radius $navbar-dropdown-radius 0 0

@@ -1,3 +1,5 @@
+@use "sass:list"
+
 $label-color: $text-strong !default
 $label-weight: $weight-bold !default
 
@@ -25,7 +27,7 @@ $label-colors: $form-colors !default
   font-size: $help-size
   margin-top: 0.25rem
   @each $name, $pair in $label-colors
-    $color: nth($pair, 1)
+    $color: list.nth($pair, 1)
     &.is-#{$name}
       color: $color
 

@@ -1,3 +1,5 @@
+@use "sass:list"
+
 $badge-font-size: .65rem !default
 $badge-height: 14px !default
 $badge-padding: .05rem .15rem !default
@@ -87,8 +89,8 @@ $badge-shadow: 0 0 0 2px $scheme-main !default
     +badge-positions
 
     @each $name, $pair in $colors
-        $color: nth($pair, 1)
-        $color-invert: nth($pair, 2)
+        $color: list.nth($pair, 1)
+        $color-invert: list.nth($pair, 2)
         
         &.is-#{$name}
             &:not(.is-outlined)
@@ -100,9 +102,9 @@ $badge-shadow: 0 0 0 2px $scheme-main !default
                 color: $color
 
             // If light and dark colors are provided
-            @if length($pair) >= 4
-                $color-light: nth($pair, 3)
-                $color-dark: nth($pair, 4)
+            @if list.length($pair) >= 4
+                $color-light: list.nth($pair, 3)
+                $color-dark: list.nth($pair, 4)
                 &.is-light
                     color: $color-dark
                     &:not(.is-outlined)

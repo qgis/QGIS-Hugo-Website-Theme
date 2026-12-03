@@ -1,3 +1,7 @@
+@use "sass:color"
+@use "sass:list"
+@use "sass:math"
+
 @import "../utilities/mixins"
 
 $message-background-color: $background !default
@@ -40,23 +44,23 @@ $message-colors: $colors !default
     font-size: $size-large
   // Colors
   @each $name, $components in $message-colors
-    $color: nth($components, 1)
-    $color-invert: nth($components, 2)
+    $color: list.nth($components, 1)
+    $color-invert: list.nth($components, 2)
     $color-light: null
     $color-dark: null
 
-    @if length($components) >= 3
-      $color-light: nth($components, 3)
-      @if length($components) >= 4
-        $color-dark: nth($components, 4)
+    @if list.length($components) >= 3
+      $color-light: list.nth($components, 3)
+      @if list.length($components) >= 4
+        $color-dark: list.nth($components, 4)
       @else
         $color-luminance: colorLuminance($color)
         $darken-percentage: $color-luminance * 70%
         $desaturate-percentage: $color-luminance * 30%
-        $color-dark: desaturate(darken($color, $darken-percentage), $desaturate-percentage)
+        $color-dark: adjustSaturation(adjustLightness($color, -$darken-percentage), -$desaturate-percentage)
     @else
-      $color-lightning: max((100% - lightness($color)) - 2%, 0%)
-      $color-light: lighten($color, $color-lightning)
+      $color-lightning: math.max((100% - color.channel($color, "lightness", $space: hsl)) - 2%, 0%)
+      $color-light: adjustLightness($color, $color-lightning)
 
     &.is-#{$name}
       background-color: $color-light

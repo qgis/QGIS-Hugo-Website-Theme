@@ -1,3 +1,5 @@
+@use "sass:list"
+
 @import "../utilities/mixins"
 
 $panel-margin: $block-spacing !default
@@ -38,8 +40,8 @@ $panel-colors: $colors !default
     margin-bottom: $panel-margin
   // Colors
   @each $name, $components in $panel-colors
-    $color: nth($components, 1)
-    $color-invert: nth($components, 2)
+    $color: list.nth($components, 1)
+    $color-invert: list.nth($components, 2)
     &.is-#{$name}
       .panel-heading
         background-color: $color

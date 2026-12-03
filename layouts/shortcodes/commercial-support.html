@@ -1,6 +1,6 @@
 {{ $dataFile := (.Get "dataFile") }}
-{{ $data := index $.Site.Data.commercial_support $dataFile | default dict }}
-{{ $matches := $.Site.Data.commercial_support.contributor_matches.matches | default dict }}
+{{ $data := index hugo.Data.commercial_support $dataFile | default dict }}
+{{ $matches := hugo.Data.commercial_support.contributor_matches.matches | default dict }}
 <div class="container mt-6 mb-6">
     {{ with sort $data }}
         {{ range . }}
